@@ -4,7 +4,7 @@ local Spawner = loadstring(game:HttpGet("https://raw.githubusercontent.com/ala22
 -- Create entity
 local entityTable = Spawner.createEntity({
     CustomName = "ripr!!!!!!!!", -- Custom name of your entity
-    Model = "11724917740", -- Can be GitHub file or rbxassetid
+    Model = "16014378114", -- Can be GitHub file or rbxassetid
     Speed = 300, -- Percentage, 100 = default Rush speed
     DelayTime = 5, -- Time before starting cycles (seconds)
     HeightOffset = 0,
