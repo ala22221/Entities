@@ -5,13 +5,13 @@ local Spawner = loadstring(game:HttpGet("https://raw.githubusercontent.com/ala22
 local entityTable = Spawner.createEntity({
     CustomName = "Deepth", -- Custom name of your entity
     Model = "12932492523", -- Can be GitHub file or rbxassetid
-    Speed = 50, -- Percentage, 100 = default Rush speed
-    DelayTime = 5, -- Time before starting cycles (seconds)
+    Speed = 350, -- Percentage, 100 = default Rush speed
+    DelayTime = 3, -- Time before starting cycles (seconds)
     HeightOffset = 0,
     CanKill = true,
     KillRange = 50,
     BackwardsMovement = true,
-    BreakLights = true,
+    BreakLights = false,
     FlickerLights = {
         true, -- Enabled/Disabled
         1, -- Time (seconds)
@@ -42,7 +42,7 @@ local entityTable = Spawner.createEntity({
             },
             Flashing = {
                 true, -- Enabled/Disabled
-                Color3.fromRGB(0, 255, 0), -- Color
+                Color3.fromRGB(0, 0, 255), -- Color
             },
             Tease = {
                 true, -- Enabled/Disabled
@@ -60,7 +60,7 @@ entityTable.Debug.OnEntitySpawned = function()
     local Screeeeeeeem = Instance.new("Sound")
     Screeeeeeeem.SoundId = "rbxassetid://7056720271"
     Screeeeeeeem.Parent = workspace
-    Screeeeeeeem.Volume = 5
+    Screeeeeeeem.Volume = 1
     Screeeeeeeem:Play()
 end
 
