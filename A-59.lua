@@ -3,7 +3,7 @@ local Spawner = loadstring(game:HttpGet("https://raw.githubusercontent.com/ala22
 
 -- Create entity
 local entityTable = Spawner.createEntity({
-    CustomName = "A-59!?!?!?", -- Custom name of your entity
+    CustomName = "A-59?", -- Custom name of your entity
     Model = "11379072534", -- Can be GitHub file or rbxassetid
     Speed = 350, -- Percentage, 100 = default Rush speed
     DelayTime = 7, -- Time before starting cycles (seconds)
@@ -17,13 +17,13 @@ local entityTable = Spawner.createEntity({
         1, -- Time (seconds)
     },
     Cycles = {
-        Min = 4,
-        Max = 8,
+        Min = 1,
+        Max = 4,
         WaitTime = 1,
     },
     CamShake = {
         true, -- Enabled/Disabled
-        {99, 99, 99, 99}, -- Shake values (don't change if you don't know)
+        {99, 99, 1, 1}, -- Shake values (don't change if you don't know)
         100, -- Shake start distance (from Entity to you)
     },
     Jumpscare = {
