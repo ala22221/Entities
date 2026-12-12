@@ -26,7 +26,7 @@ local Spawner = loadstring(game:HttpGet(
 
 local Entity = Spawner.createEntity({
     CustomName = "Gareed",
-    Model = "107782204796",
+    Model = "128332367846866",
     Speed = 0,
     DelayTime = 0,
     HeightOffset = 0,
