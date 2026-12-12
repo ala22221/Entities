@@ -59,6 +59,7 @@ local entityTable = Spawner.createEntity({
 entityTable.Debug.OnEntitySpawned = function()
     local Screeeeeeeem = Instance.new("Sound")
     Screeeeeeeem.SoundId = "rbxassetid://7056720271"
+    Screeeeeeeem.Name = GluuuuueUGHAHTYWUH
     Screeeeeeeem.Parent = workspace
     Screeeeeeeem.Volume = 1
     Screeeeeeeem:Play()
