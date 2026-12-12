@@ -5,7 +5,7 @@ while true do
     LatestRoom.Changed:Wait()
     local First = os.clock()
     LatestRoom.Changed:Wait()
-    if os.clock() - First <= 3 then
+    if os.clock() - First <= 30 then
         local Warn = Instance.new("Sound")
         Warn.SoundId = "rbxassetid://4604128025"
         Warn.Volume = 10
