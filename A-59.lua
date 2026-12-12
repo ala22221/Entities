@@ -57,15 +57,15 @@ local entityTable = Spawner.createEntity({
 
 -----[[  Debug -=- Advanced  ]]-----
 entityTable.Debug.OnEntitySpawned = function()
-    local Screeeeeeeem = Instance.new("Sound")
-    Screeeeeeeem.SoundId = "rbxassetid://9125712444"
-    Screeeeeeeem.Volume = 1
-    Screeeeeeeem.Name = "HolyScreaaaam"
-    Screeeeeeeem.Parent = workspace
+    local Screem = Instance.new("Sound")
+    Screem.SoundId = "rbxassetid://9125712444"
+    Screem.Volume = 1
+    Screem.Name = "HolyScreaaaam"
+    Screem.Parent = workspace
     local PitchyBitch = Instance.new("PitchShiftSoundEffect")
     PitchyBitch.Octave = 0.5
-    PitchyBitch.Parent = Screeeeeeeem
-    Screeeeeeeem:Play()
+    PitchyBitch.Parent = Screem
+    Screem:Play()
 end
 
 entityTable.Debug.OnEntityDespawned = function()
