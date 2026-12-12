@@ -1,6 +1,15 @@
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
 
-local Plr = game:GetService("Players").LocalPlayer
-local LatestRoom = game.ReplicatedStorage.GameData.LatestRoom
+local Plr = Players.LocalPlayer
+local LatestRoom = RS.GameData.LatestRoom
+
+local function Killem()
+    local Hum = Plr.Character and Plr.Character:FindFirstChildOfClass("Humanoid")
+    if Hum then
+        Hum.Health = 0
+    end
+end
 
 local Warn = Instance.new("Sound")
 Warn.SoundId = "rbxassetid://4604128025"
@@ -11,9 +20,11 @@ local PitchyBitch = Instance.new("PitchShiftSoundEffect")
 PitchyBitch.Octave = 0.5
 PitchyBitch.Parent = Warn
 
-local Spawner = loadstring(game:HttpGet("https://raw.githubusercontent.com/ala22221/Backups-of-some-stuff/refs/heads/main/Fixed%20Spawner%20by%20DripCapybara.lua"))()
+local Spawner = loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/ala22221/Backups-of-some-stuff/refs/heads/main/Fixed%20Spawner%20by%20DripCapybara.lua"
+))()
 
-local entityTable = Spawner.createEntity({
+local Entity = Spawner.createEntity({
     CustomName = "Gareed",
     Model = "107782204796",
     Speed = 0,
@@ -23,10 +34,8 @@ local entityTable = Spawner.createEntity({
     KillRange = 50,
     BackwardsMovement = true,
     BreakLights = false,
-
     FlickerLights = {true, 1},
     Cycles = {Min = 0, Max = 0, WaitTime = 0},
-
     CamShake = {false, {99, 99, 99, 99}, 100},
 
     Jumpscare = {
@@ -42,36 +51,37 @@ local entityTable = Spawner.createEntity({
         },
     },
 
-    CustomDialog = {"You can", "put your", "custom death", "message here."},
+    CustomDialog = {"You can", "put your", "custom death", "message here."}
 })
 
-entityTable.Debug.OnEntitySpawned = function()
-    Warn:Play()
+if Entity then
+    Entity.Debug.OnEntitySpawned = function()
+        Warn:Play()
 
-    local Opened = false
-    local Connection = LatestRoom.Changed:Connect(function()
-        Opened = true
+        local Model = workspace:WaitForChild("Gareed", 3)
+        if not Model then return end
+
+        local Opened = false
+
+        local Connection = LatestRoom:GetPropertyChangedSignal("Value"):Connect(function()
+            Opened = true
+        end)
+
+        task.wait(10)
+        Connection:Disconnect()
+
+        if Opened then
+            Killem()
+        else
+            Model:Destroy()
+        end
+    end
+
+    Entity.Debug.OnEntityDespawned = function()
+        Warn:Destroy()
+    end
+
+    task.spawn(function()
+        Spawner.runEntity(Entity)
     end)
-
-    task.wait(10)
-    Connection:Disconnect()
-
-    if Opened then
-        Plr.Character.Humanoid:TakeDamage(999)
-
-        local Punish = Instance.new("Sound")
-        Punish.SoundId = "rbxassetid://140168712779194"
-        Punish.Volume = 1
-        Punish.Parent = workspace
-        Punish:Play()
-    else
-        workspace.Gareed:Destroy()
-    end
-    end
 end
-
-entityTable.Debug.OnDeath = function()
-    warn("Player has died.")
-end
-
-Spawner.runEntity(entityTable)
