@@ -19,7 +19,7 @@ local entityTable = Spawner.createEntity({
     Cycles = {
         Min = 4,
         Max = 8,
-        WaitTime = 0,
+        WaitTime = 1,
     },
     CamShake = {
         true, -- Enabled/Disabled
