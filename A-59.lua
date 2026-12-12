@@ -60,6 +60,7 @@ entityTable.Debug.OnEntitySpawned = function()
     local Screeeeeeeem = Instance.new("Sound")
     Screeeeeeeem.SoundId = "rbxassetid://9125712444"
     Screeeeeeeem.Volume = 1
+    Screeeeeeeem.Name = HolyScreaaaam
     Screeeeeeeem.Parent = workspace
     local PitchyBitch = Instance.new("PitchShiftSoundEffect")
     PitchyBitch.Octave = 0.5
