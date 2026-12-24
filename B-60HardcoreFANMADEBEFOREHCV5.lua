@@ -920,10 +920,10 @@ local function onEntityDespawned()
     local env = getgenv and getgenv() or _G
 
     if env.death == true then
-        env.Title = "A nostalgic fright..."
-        env.Description = "Might Come back..."
-        env.Reason = "Encounter and survive the rare Entity called A-60"
-        env.BadgeId = 2129311962
+        env.Title = "Why Are You Blue?"
+        env.Description = "I Dont Think This is A-60"
+        env.Reason = "Meet The Blue MultiMonster"
+        env.BadgeId = 11480662116
         env.Category = 10
 
         FireHardcoreAchievement()
@@ -1003,7 +1003,9 @@ local function spawnA60()
         end
 
         Entity.Debug.OnEntitySpawned = onEntitySpawned
-        Entity.Debug.OnEntityDespawned = onEntityDespawned
+        Entity.Debug.OnEntityDespawned = = function()
+                Model.End.PlayOnRemove = false
+            end
         Entity.Debug.OnEntityStartMoving = function()
             print("[A-60'] Started moving")
         end
