@@ -344,7 +344,7 @@ local function downloadJumpscareSound()
     local sound = Instance.new("Sound")
     sound.Name = "A60PrimeJumpscare"
     sound.SoundId = result
-    sound.PlayBackSpeed = 1.2
+    sound.PlaybackSpeed = 1.2
     sound.Volume = 6
 
     return sound
@@ -1020,3 +1020,5 @@ local function spawnA60()
     end
 end
 print("[Hardcore A-60'] Blue full standalone script loaded")
+task.wait(1)
+spawnA60()
