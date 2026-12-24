@@ -782,13 +782,14 @@ end
 --========================================================
 
 local function onEntityDespawned()
+    Model.End.PlayOnRemove = false
     EntityActive = false
     DetectionRunning = false
     FaceAnimationRunning = false
 
     A60Model = nil
     RushNew = nil
-
+    
     local sound = Instance.new("Sound")
     sound.Volume = 10
     sound.Pitch = 0.1
