@@ -1003,7 +1003,7 @@ local function spawnA60()
         end
 
         Entity.Debug.OnEntitySpawned = onEntitySpawned
-        Entity.Debug.OnEntityDespawned = = function()
+        Entity.Debug.OnEntityDespawned = function()
                 Model.End.PlayOnRemove = false
             end
         Entity.Debug.OnEntityStartMoving = function()
