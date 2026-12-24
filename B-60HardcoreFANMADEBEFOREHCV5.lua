@@ -344,6 +344,7 @@ local function downloadJumpscareSound()
     local sound = Instance.new("Sound")
     sound.Name = "A60PrimeJumpscare"
     sound.SoundId = result
+    sound.PlayBackSpeed = 1.2
     sound.Volume = 6
 
     return sound
